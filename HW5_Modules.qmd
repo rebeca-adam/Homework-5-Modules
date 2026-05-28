@@ -5,6 +5,8 @@ format: html
 editor: visual
 ---
 
+## Data Generation Function
+
 ```{r}
 #' Create Neighborhood Data
 #' This function creates example neighborhood data for testing the flood, vulnerability, insurance retreat, and priority classification modules.
@@ -34,8 +36,7 @@ create_neighborhood_data = function(n = 26) {
 
 ```
 
-
-
+## Flood Function
 
 ```{r}
 #' Cumulative risk of flooding, social vulnerability, and lack of insurance coverage
@@ -56,9 +57,7 @@ compute_risk_index = function(flood_vulnerability, social_vulnerability, non_cov
 
 ```
 
-
-
-
+## Social Vulnerability Function
 
 ```{r}
 #Function to calculate social vulnerability
@@ -96,7 +95,7 @@ calculate_vulnerability = function(low_inc, minority, no_insurance, renters,
 
 ```
 
-
+## Insurance Retreat Function
 
 ```{r}
 #' Calculate Insurance Retreat Score
@@ -118,7 +117,7 @@ calculate_insurance_retreat_score = function(neighborhood_data) {
 
 ```
 
-
+## Cumulative Risk Score Function
 
 ```{r}
 #' Cumulative risk of flooding, social vulnerability, and lack of insurance coverage
@@ -139,7 +138,38 @@ compute_risk_index = function(flood_vulnerability, social_vulnerability, non_cov
 
 ```
 
+# Review of Overall Program Contract
 
+The overall program creates three risk scores and then cumulative risk scores to calculate the environmental justice risks to a given area due to flooding.
 
+The first function is a flood vulnerability index that uses environmental parameters, elevation, distance from the coast, mean annual inches of precipitation, and number of past floods throughout recorded history, to determine a cities risk for flooding in the future.
 
+The second function is a social vulnerability index that uses socioeconomic parameters to assess whether a city is more likely to experience social injustices and disadvantages. The inputs are the percentages of people who are: low income, minority status, lack health insurance, renters, elderly, children, and disabled. The output is a social vulnerability score.
 
+The third function is the risk of lacking flood insurance coverage. This function uses parameters that indicate where insurance companies or insurance users are likely to retreat from coverage such as percent non renewal, premium increases, and amount of past claims.
+
+The outputs of these functions are then used in a function to calculate the cumulative environmental justice risk for flooding in a given area. The three inputs are weighted based on the expected magnitude of their effect on environmental justice. There is one final output which is the overall environmental justice risk.
+
+Data generation function #’ @param n number of rows of data to generate
+
+Generates data for elevation, distance from the coast, mean rain, number of past floods, percentages of people who are: low income, minority status, lack health insurance, renters, elderly, children, and disabled. Percentage of insurance policies not renewed, number of past claims, and the amount that premiums have increased. All the generated data is stored in a data frame.
+
+Output: neighborhood_data
+
+Flood function Inputs: #’ @param elevation a city's elevation (feet) \#' @param distance_coast a city's distance from the ocean (miles) \#' @param mean_rain mean annual rainfall (inches) \#' @param num_past_floods the amount of floods a city has experienced across recorded history
+
+Inputs are weighted, normalized, and added together
+
+Output: Flood_vulnerability
+
+Social vulnerability function Inputs: #’ @param low_inc = percent of people in a city who are low income #’ @param minority = percent of people in a city who are part of a minority group #’ @param no_insurance = percent of people in a city who do not have health insurance #’ @param renters = percent of people in a city who are renters #’ @param elderly = percent of people in a city who are elderly #’ @param children = percent of people in a city who are children #’ @param disabled = percent of people in a city who have a disability
+
+Inputs are added together. Then, the sum is normalized between 0 and 1.
+
+Output: vulnerability_score
+
+Insurance retreat function #’ @param neighborhood_data
+
+Calculates the weighted sum of percent_nonrenewal, premium_increase, and past_claims columns of the neighborhood_data data frame
+
+Output: neighborhood_data\$insurance_retreat_score
