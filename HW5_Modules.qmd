@@ -9,7 +9,7 @@ editor: visual
 
 ```{r}
 #' Create Neighborhood Data
-#' This function creates example neighborhood data for testing the flood, vulnerability, insurance retreat, and priority classification modules.
+#' This function creates example neighborhood data for testing the flood, vulnerability, insurance retreat, and priority classification modules
 #' @param n number of neighborhoods to create
 #' @return data frame with neighborhood risk variables
 
